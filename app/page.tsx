@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -121,11 +121,11 @@ const services = [
 
 // بيانات دفع الفواتير
 const billServices = [
-  { icon: Zap, title: "الكهرباء", provider: "شركة جنوب القاهرة", color: "from-yellow-400 to-yellow-500" },
-  { icon: Phone, title: "التليفون الأرضي", provider: "المصرية للاتصالات", color: "from-blue-400 to-blue-500" },
-  { icon: Droplets, title: "المياه", provider: "مياه الجيزة", color: "from-cyan-400 to-cyan-500" },
-  { icon: Flame, title: "الغاز الطبيعي", provider: "بتروتريد", color: "from-orange-400 to-orange-500" },
-  { icon: Wifi, title: "الإنترنت", provider: "WE - فودافون - أورانج", color: "from-purple-400 to-purple-500" },
+  { icon: Zap, title: "الكهرباء", provider: "شركة جنوب القاهرة", color: "from-yellow-400 to-yellow-500", link: "https://eehc.gov.eg/CMSEehc/..." },
+  { icon: Phone, title: "التليفون الأرضي", provider: "المصرية للاتصالات", color: "from-blue-400 to-blue-500", link: "https://my.te.eg/echannel/#/anonymoustopup" },
+  { icon: Droplets, title: "المياه", provider: "مياه الجيزة", color: "from-cyan-400 to-cyan-500", link: "https://www.gcww.com.eg/" },
+  { icon: Flame, title: "الغاز الطبيعي", provider: "بتروتريد", color: "from-orange-400 to-orange-500", link: "https://eg.linkedin.com/company/..." },
+  { icon: Wifi, title: "الإنترنت", provider: "WE - فودافون - أورانج", color: "from-purple-400 to-purple-500", link: "https://billing.te.eg/ar-EG" },
 ];
 
 // المناطق السياحية مع إحداثيات الخريطة
@@ -152,7 +152,7 @@ const tourismStats = [
   { icon: Plane, value: "15", unit: "مليون", label: "زائر سنوياً", color: "bg-gradient-to-br from-amber-100 to-amber-200", iconBg: "bg-amber-500" },
   { icon: Hotel, value: "285", unit: "فندق", label: "فنادق ومنتجعات", color: "bg-gradient-to-br from-emerald-100 to-emerald-200", iconBg: "bg-emerald-500" },
   { icon: BedDouble, value: "45", unit: "ألف", label: "غرفة فندقية", color: "bg-gradient-to-br from-blue-100 to-blue-200", iconBg: "bg-blue-500" },
-  { icon: DollarSign, value: "8.5", unit: "مليار $", label: "عائدات السياحة", color: "bg-gradient-to-br from-purple-100 to-purple-200", iconBg: "bg-purple-500" },
+  { icon: DollarSign, value: "8.5", unit: "مليون $", label: "عائدات السياحة", color: "bg-gradient-to-br from-purple-100 to-purple-200", iconBg: "bg-purple-500" },
   { icon: TrendingUp, value: "12%", unit: "", label: "نسبة النمو السنوي", color: "bg-gradient-to-br from-rose-100 to-rose-200", iconBg: "bg-rose-500" },
   { icon: Globe, value: "25", unit: "مليون", label: "ليلة سياحية", color: "bg-gradient-to-br from-cyan-100 to-cyan-200", iconBg: "bg-cyan-500" },
 ];
@@ -303,22 +303,34 @@ export default function GizaPortal() {
               </div>
             </div>
 
-            <nav className="hidden lg:flex items-center gap-6">
-              {[
-                { name: "الرئيسية", id: "hero" },
-                { name: "عن المحافظة", id: "about" },
-                { name: "القيادات", id: "leaders" },
-                { name: "الخدمات", id: "services" },
-                { name: "السياحة", id: "tourism" },
-                { name: "شكاوى المواطنين", id: "complaints" },
-                { name: "الاستثمار", id: "investment" },
-                { name: "اتصل بنا", id: "contact" },
-              ].map((item) => (
-                <a key={item.id} href={`#${item.id}`} className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition text-sm font-medium">
-                  {item.name}
-                </a>
-              ))}
-            </nav>
+             <nav className="flex items-center gap-6 p-4 bg-white shadow-sm">
+        {[
+          { name: "الرئيسية", href: "#hero" },
+          { name: "عن المحافظة", href: "#about" },
+          { name: "القيادات", href: "#leaders" },
+          { name: "الخدمات", href: "#services" },
+          { name: "السياحة", href: "#tourism" },
+          { name: "شكاوى المواطنين", href: "#complaints" },
+          { name: "الاستثمار", href: "#investment" },
+          { name: "اتصل بنا", href: "#contact" },
+        ].map((item) => (
+          <a
+            key={item.name}
+            href={item.href}
+            className="text-gray-700 hover:text-amber-600 transition text-sm font-medium"
+          >
+            {item.name}
+          </a>
+        ))}
+
+        {/* زر اعـلن معنا */}
+        <Link
+          href="/adv"
+          className="ml-auto px-4 py-2 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition"
+        >
+          اعلن معنا
+        </Link>
+      </nav>
 
             <div className="flex items-center gap-3">
               <div className="hidden md:flex items-center bg-gray-100 dark:bg-gray-800 rounded-full px-4 py-2">
@@ -584,16 +596,30 @@ export default function GizaPortal() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {billServices.map((bill, index) => (
-              <Card key={index} className="group cursor-pointer overflow-hidden bg-white/10 backdrop-blur border-white/20 hover:bg-white/20 transition-all duration-300 grayscale hover:grayscale-0">
-                <CardContent className="p-5 text-center text-white">
-                  <div className={`w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br ${bill.color} flex items-center justify-center shadow-lg transition-transform group-hover:scale-110`}>
-                    <bill.icon className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="font-bold mb-1">{bill.title}</h3>
-                  <p className="text-xs text-gray-300 mb-3">{bill.provider}</p>
-                  <Button size="sm" className="w-full bg-white/20 hover:bg-white/30 text-white text-xs">ادفع الآن</Button>
-                </CardContent>
-              </Card>
+          <Card
+            key={index}
+            className="group cursor-pointer overflow-hidden bg-white/10 backdrop-blur border-white/20 hover:bg-white/20 transition-all duration-300 grayscale hover:grayscale-0"
+          >
+            <CardContent className="p-5 text-center text-white">
+              <div
+                className={`w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br ${bill.color} flex items-center justify-center shadow-lg transition-transform group-hover:scale-110`}
+              >
+                <bill.icon className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="font-bold mb-1">{bill.title}</h3>
+              <p className="text-xs text-gray-300 mb-3">{bill.provider}</p>
+              <a
+                href={bill.link}          // اللينك الخاص بالخدمة
+                target="_blank"           // يفتح تاب جديد
+                rel="noopener noreferrer" // أمان
+              >
+                <Button size="sm" className="w-full bg-white/20 hover:bg-white/30 text-white text-xs">
+                  ادفع الآن
+                </Button>
+              </a>
+            </CardContent>
+          </Card>
+
             ))}
           </div>
         </div>
@@ -641,7 +667,7 @@ export default function GizaPortal() {
             </Card>
 
             <Card className="border-0 shadow-lg dark:bg-gray-800">
-              <CardHeader><CardTitle className="text-sm text-gray-700 dark:text-gray-300">عائدات الفنادق (مليار $)</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-sm text-gray-700 dark:text-gray-300">عائدات الفنادق (مليون $)</CardTitle></CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={200}>
                   <BarChart data={hotelRevenueData}>

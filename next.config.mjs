@@ -4,8 +4,11 @@ const nextConfig = {
   output: 'export',
 
   // مهم جدًا للـ GitHub Pages
-  basePath: isProd ? '/Giza-Gov-page' : '',
-  assetPrefix: isProd ? '/Giza-Gov-page/' : '',
+  // basePath: isProd ? '/Giza-Gov-page' : '',
+  // assetPrefix: isProd ? '/Giza-Gov-page/' : '',
+  basePath:   '',
+  assetPrefix:  '',
+
 
   images: {
     unoptimized: true,
